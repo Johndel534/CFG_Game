@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CFG BUILDER — Language Coding Challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== MAIN MENU ===================== -->
+<section id="screen-menu" class="screen active">
+  <div class="menu-card">
+    <h1 class="title">🧩 CFG BUILDER</h1>
+    <p class="subtitle">Language Coding Challenge</p>
+    <p class="desc">
+      Discover the secret language pattern from example strings, write a
+      <strong>Context-Free Grammar</strong> that accepts it, then watch your
+      grammar come alive as a derivation and parse tree.
+    </p>
+    <ul class="rules-list">
+      <li>❤️ 3 lives — lose one on a wrong CFG</li>
+      <li>🎯 15 random challenges, easy → hard</li>
+      <li>💡 Hints cost a little score, but save your streak</li>
+      <li>🏆 Earn a final rank from Novice to Grammar Grandmaster</li>
+    </ul>
+    <button id="btn-start" class="btn btn-primary big">▶ START GAME</button>
+    <button id="btn-howto" class="btn btn-ghost">📖 How to write a CFG</button>
+  </div>
+</section>
+
+<!-- ===================== HOW TO ===================== -->
+<section id="screen-howto" class="screen">
+  <div class="menu-card">
+    <h2>📖 CFG Quick Guide</h2>
+    <div class="howto-body">
+      <p><strong>Nonterminals</strong> are UPPERCASE letters (S, A, B…). <code>S</code> is always the start symbol.</p>
+      <p><strong>Terminals</strong> are lowercase letters / digits (a, b, 0, 1…).</p>
+      <p>Use <code>-></code> for "produces" and <code>|</code> to separate alternatives.</p>
+      <p>Use <code>e</code> or <code>ε</code> for the empty string.</p>
+      <pre class="code-block">S -> aSb | ab
+S -> aXb | e
+X -> aXb | e</pre>
+      <p>Write one or more lines. Multiple lines for the same nonterminal get merged automatically.</p>
+    </div>
+    <button id="btn-howto-back" class="btn btn-primary">Back</button>
+  </div>
+</section>
+
+<!-- ===================== GAME SCREEN ===================== -->
+<section id="screen-game" class="screen">
+  <header class="hud">
+    <div class="hud-left">
+      <span id="hud-lives" class="hud-chip">❤️❤️❤️</span>
+      <span id="hud-streak" class="hud-chip">🔥 0</span>
+    </div>
+    <div class="hud-center">
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <span id="hud-progress" class="hud-progress-text">Question 1 / 15</span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-score" class="hud-chip">⭐ 0</span>
+      <span id="hud-difficulty" class="diff-badge diff-green">🟢 EASY</span>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="panel challenge-panel">
+      <h2 id="challenge-title">Challenge #1</h2>
+      <div class="examples-grid">
+        <div class="example-box valid">
+          <h3>✅ Valid Strings</h3>
+          <div id="valid-list" class="chip-list"></div>
+        </div>
+        <div class="example-box invalid">
+          <h3>❌ Invalid Strings</h3>
+          <div id="invalid-list" class="chip-list"></div>
+        </div>
+      </div>
+      <div class="alphabet-line">Alphabet: <span id="alphabet-tag"></span></div>
+
+      <button id="btn-hint" class="btn btn-hint">💡 Get a Hint (-5 ⭐)</button>
+      <div id="hint-box" class="hint-box hidden"></div>
+    </div>
+
+    <div class="panel builder-panel">
+      <h2>🛠️ Build Your CFG</h2>
+      <textarea id="cfg-input" rows="8" placeholder="S -> aSb | ab"></textarea>
+      <div class="builder-actions">
+        <button id="btn-check" class="btn btn-primary">✔ Check CFG</button>
+        <button id="btn-clear" class="btn btn-ghost">🧹 Clear</button>
+      </div>
+      <div id="feedback-box" class="feedback-box hidden"></div>
+    </div>
+  </main>
+
+  <!-- Derivation / Parse tree reveal -->
+  <section id="reveal-panel" class="panel reveal-panel hidden">
+    <h2>🎉 Correct! Here's how it works</h2>
+    <div class="reveal-grid">
+      <div>
+        <h3>Leftmost Derivation</h3>
+        <div id="derivation-box" class="derivation-box"></div>
+      </div>
+      <div>
+        <h3>Parse Tree</h3>
+        <div id="tree-box" class="tree-box"></div>
+      </div>
+    </div>
+    <button id="btn-next" class="btn btn-primary big">Next Question ➜</button>
+  </section>
+
+  <!-- Wrong answer panel -->
+  <section id="wrong-panel" class="panel wrong-panel hidden">
+    <h2>❌ Not quite right</h2>
+    <div id="wrong-explanation" class="wrong-explanation"></div>
+    <div class="builder-actions">
+      <button id="btn-retry" class="btn btn-primary">🔁 Retry</button>
+      <button id="btn-showanswer" class="btn btn-ghost">👀 Show Answer</button>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== FINAL SCREEN ===================== -->
+<section id="screen-final" class="screen">
+  <div class="menu-card">
+    <h1 id="final-rank-emoji" class="title">🏆</h1>
+    <h2 id="final-rank-title">Grammar Grandmaster</h2>
+    <p id="final-score-line" class="desc">Score: 0</p>
+    <div class="final-stats">
+      <div class="stat"><span id="final-correct">0</span><small>Correct</small></div>
+      <div class="stat"><span id="final-hints">0</span><small>Hints used</small></div>
+      <div class="stat"><span id="final-bestStreak">0</span><small>Best streak</small></div>
+    </div>
+    <button id="btn-review" class="btn btn-primary big">📖 Review Answers</button>
+    <button id="btn-playagain" class="btn btn-ghost">🔄 Play Again</button>
+  </div>
+</section>
+
+<!-- ===================== REVIEW SCREEN ===================== -->
+<section id="screen-review" class="screen">
+  <div class="review-wrap">
+    <h2>📖 Review — Your 15 Challenges</h2>
+    <div id="review-list" class="review-list"></div>
+    <button id="btn-review-back" class="btn btn-primary big">Back to Results</button>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
